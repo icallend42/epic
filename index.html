@@ -1,0 +1,383 @@
+Conversation opened. 1 unread message.
+
+Skip to content
+Using University of Tennessee Knoxville Mail with screen readers
+
+1 of 7,784
+Awesomeness
+Inbox
+
+Ian Callender
+5:51 PM (0 minutes ago)
+to me
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Note Frequency Player</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+color-scheme: dark;
+}
+body {
+margin: 0;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+background: #0f172a;
+color: #e2e8f0;
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+box-sizing: border-box;
+}
+.container {
+background: #1e293b;
+border-radius: 16px;
+padding: 32px;
+max-width: 500px;
+width: 100%;
+box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+h1 {
+margin: 0 0 24px;
+font-size: 1.8rem;
+text-align: center;
+color: #f1f5f9;
+}
+.note-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+gap: 12px;
+margin-bottom: 24px;
+}
+.note-section {
+background: #0f172a;
+border-radius: 12px;
+padding: 12px;
+border: 1px solid #334155;
+}
+.note-section label {
+display: block;
+font-size: 0.85rem;
+font-weight: 600;
+margin-bottom: 6px;
+color: #94a3b8;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+.note-section select {
+width: 100%;
+padding: 10px;
+font-size: 1rem;
+background: #1e293b;
+color: #e2e8f0;
+border: 1px solid #475569;
+border-radius: 8px;
+cursor: pointer;
+outline: none;
+}
+.note-section select:focus {
+border-color: #3b82f6;
+}
+.controls {
+display: flex;
+gap: 12px;
+margin-bottom: 20px;
+}
+.controls button {
+flex: 1;
+padding: 14px;
+font-size: 1.1rem;
+font-weight: 600;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+transition: all 0.2s;
+}
+#playBtn {
+background: #10b981;
+color: white;
+}
+#playBtn:hover {
+background: #059669;
+}
+#playBtn:active {
+transform: scale(0.97);
+}
+#playBtn.playing {
+background: #ef4444;
+}
+#playBtn.playing:hover {
+background: #dc2626;
+}
+.info {
+background: #0f172a;
+border-radius: 10px;
+padding: 16px;
+text-align: center;
+border: 1px solid #334155;
+}
+.info .freq-display {
+font-size: 2rem;
+font-weight: 700;
+color: #3b82f6;
+margin-bottom: 4px;
+}
+.info .note-display {
+font-size: 1.1rem;
+color: #94a3b8;
+}
+.wave-type {
+margin-top: 20px;
+background: #0f172a;
+border-radius: 10px;
+padding: 12px;
+border: 1px solid #334155;
+}
+.wave-type label {
+display: block;
+font-size: 0.85rem;
+font-weight: 600;
+margin-bottom: 8px;
+color: #94a3b8;
+text-transform: uppercase;
+}
+.wave-buttons {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
+}
+.wave-buttons button {
+padding: 8px;
+font-size: 0.85rem;
+background: #1e293b;
+color: #94a3b8;
+border: 1px solid #475569;
+border-radius: 6px;
+cursor: pointer;
+transition: all 0.2s;
+}
+.wave-buttons button.active {
+background: #3b82f6;
+color: white;
+border-color: #3b82f6;
+}
+.wave-buttons button:hover {
+border-color: #3b82f6;
+}
+@media (max-width: 500px) {
+.container {
+padding: 20px;
+}
+h1 {
+font-size: 1.5rem;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎵 Note Frequency Player</h1>
+
+<div class="note-grid">
+<div class="note-section">
+<label for="noteSelect">Note</label>
+<select id="noteSelect">
+<option value="C">C</option>
+<option value="C#">C#</option>
+<option value="D">D</option>
+<option value="D#">D#</option>
+<option value="E">E</option>
+<option value="F">F</option>
+<option value="F#">F#</option>
+<option value="G">G</option>
+<option value="G#">G#</option>
+<option value="A" selected>A</option>
+<option value="A#">A#</option>
+<option value="B">B</option>
+</select>
+</div>
+
+<div class="note-section">
+<label for="octaveSelect">Octave</label>
+<select id="octaveSelect">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4" selected>4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+</select>
+</div>
+</div>
+
+<div class="controls">
+<button id="playBtn">▶ Play</button>
+</div>
+
+<div class="info">
+<div class="freq-display" id="freqDisplay">440.00 Hz</div>
+<div class="note-display" id="noteDisplay">A4</div>
+</div>
+
+<div class="wave-type">
+<label>Waveform</label>
+<div class="wave-buttons">
+<button class="wave-btn active" data-wave="sine">Sine</button>
+<button class="wave-btn" data-wave="square">Square</button>
+<button class="wave-btn" data-wave="sawtooth">Saw</button>
+<button class="wave-btn" data-wave="triangle">Triangle</button>
+</div>
+</div>
+</div>
+
+<script>
+(() => {
+const noteSelect = document.getElementById('noteSelect');
+const octaveSelect = document.getElementById('octaveSelect');
+const playBtn = document.getElementById('playBtn');
+const freqDisplay = document.getElementById('freqDisplay');
+const noteDisplay = document.getElementById('noteDisplay');
+const waveButtons = document.querySelectorAll('.wave-btn');
+
+const noteNames = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+let audioContext = null;
+let oscillator = null;
+let gainNode = null;
+let isPlaying = false;
+let currentWaveform = 'sine';
+
+// Calculate frequency for a given note and octave
+function calculateFrequency(noteName, octave) {
+const noteIndex = noteNames.indexOf(noteName);
+if (noteIndex === -1) return 440;
+
+// Calculate semitones from A4 (440 Hz)
+const semitonesFromA4 = (octave - 4) * 12 + (noteIndex - 9);
+const frequency = 440 * Math.pow(2, semitonesFromA4 / 12);
+
+return frequency;
+}
+
+// Update display
+function updateDisplay() {
+const note = noteSelect.value;
+const octave = parseInt(octaveSelect.value);
+const freq = calculateFrequency(note, octave);
+
+freqDisplay.textContent = freq.toFixed(2) + ' Hz';
+noteDisplay.textContent = note + octave;
+}
+
+// Play the selected note
+function playNote() {
+if (isPlaying) {
+stopNote();
+return;
+}
+
+const note = noteSelect.value;
+const octave = parseInt(octaveSelect.value);
+const frequency = calculateFrequency(note, octave);
+
+// Create audio context if it doesn't exist
+if (!audioContext) {
+audioContext = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+// Resume context if suspended (mobile requirement)
+if (audioContext.state === 'suspended') {
+audioContext.resume();
+}
+
+// Create oscillator
+oscillator = audioContext.createOscillator();
+gainNode = audioContext.createGain();
+
+oscillator.type = currentWaveform;
+oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+
+// Fade in to avoid clicks
+gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.01);
+
+oscillator.connect(gainNode);
+gainNode.connect(audioContext.destination);
+
+oscillator.start();
+
+isPlaying = true;
+playBtn.textContent = '⏹ Stop';
+playBtn.classList.add('playing');
+}
+
+// Stop the note
+function stopNote() {
+if (!oscillator || !isPlaying) return;
+
+// Fade out to avoid clicks
+gainNode.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.05);
+
+setTimeout(() => {
+if (oscillator) {
+oscillator.stop();
+oscillator.disconnect();
+oscillator = null;
+}
+if (gainNode) {
+gainNode.disconnect();
+gainNode = null;
+}
+}, 60);
+
+isPlaying = false;
+playBtn.textContent = '▶ Play';
+playBtn.classList.remove('playing');
+}
+
+// Event listeners
+noteSelect.addEventListener('change', () => {
+updateDisplay();
+if (isPlaying) {
+stopNote();
+setTimeout(playNote, 100);
+}
+});
+
+octaveSelect.addEventListener('change', () => {
+updateDisplay();
+if (isPlaying) {
+stopNote();
+setTimeout(playNote, 100);
+}
+});
+
+playBtn.addEventListener('click', playNote);
+
+// Waveform selection
+waveButtons.forEach(btn => {
+btn.addEventListener('click', () => {
+waveButtons.forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+currentWaveform = btn.dataset.wave;
+
+// If playing, update the waveform in real-time
+if (isPlaying && oscillator) {
+oscillator.type = currentWaveform;
+}
+});
+});
+
+// Initialize display
+updateDisplay();
+})();
+</script>
+</body>
+</html>
